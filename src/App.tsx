@@ -10,8 +10,11 @@ import { AIChat } from './components/AIChat';
 
 function App() {
   return (
-    <Router>
+    // 👇 Add basename so routes work under /CBC/
+    <Router basename="/CBC">
       <Routes>
+        <Route path="/dashboard-dev" element={<Dashboard />} />
+
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
@@ -21,9 +24,30 @@ function App() {
           <Route path="learning-path" element={<LearningPath />} />
           <Route path="resources" element={<ResourceLibrary />} />
           <Route path="chat" element={<AIChat />} />
-          <Route path="achievements" element={<div className="text-center py-12"><h2 className="text-2xl font-bold text-gray-900">Achievements Coming Soon</h2></div>} />
-          <Route path="students" element={<div className="text-center py-12"><h2 className="text-2xl font-bold text-gray-900">Student Management Coming Soon</h2></div>} />
-          <Route path="assessments" element={<div className="text-center py-12"><h2 className="text-2xl font-bold text-gray-900">Assessment Creation Coming Soon</h2></div>} />
+          <Route
+            path="achievements"
+            element={
+              <div className="text-center py-12">
+                <h2 className="text-2xl font-bold text-gray-900">Achievements Coming Soon</h2>
+              </div>
+            }
+          />
+          <Route
+            path="students"
+            element={
+              <div className="text-center py-12">
+                <h2 className="text-2xl font-bold text-gray-900">Student Management Coming Soon</h2>
+              </div>
+            }
+          />
+          <Route
+            path="assessments"
+            element={
+              <div className="text-center py-12">
+                <h2 className="text-2xl font-bold text-gray-900">Assessment Creation Coming Soon</h2>
+              </div>
+            }
+          />
         </Route>
       </Routes>
     </Router>
